@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Week 9 - Interactieve Prototypes</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        --color-primary-light: #c8b6ff;
+        --glass-bg: rgba(255, 255, 255, 0.07);
+        --glass-border: rgba(255, 255, 255, 0.15);
+        --spacing: 20px;
+        --glow-strength: rgba(200, 182, 255, 0.3);
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        margin: 0;
+        color: white;
+        background: linear-gradient(135deg, #1f2740, #501d5a, #b35935, #18607f);
+        background-attachment: fixed;
+        background-size: 400% 400%;
+        animation: fluidBackground 20s ease infinite;
+        overflow-y: auto; /* Aangepast zodat scrollen naar de knop mogelijk is */
+      }
+
+      @keyframes fluidBackground {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 40px 20px;
+      }
+
+      /* NAV BAR */
+      .nav-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+      }
+
+      .back-btn {
+        text-decoration: none;
+        color: white;
+        background: var(--glass-bg);
+        padding: 8px 20px;
+        border-radius: 50px;
+        border: 1px solid var(--glass-border);
+        backdrop-filter: blur(10px);
+        font-size: 0.8rem;
+        transition: 0.3s;
+      }
+
+      .back-btn:hover {
+        background: white;
+        color: #1f2740;
+      }
+
+      /* BENTO GRID */
+      .bento-grid {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: var(--spacing);
+      }
+
+      .bento-card {
+        background: var(--glass-bg);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid var(--glass-border);
+        border-radius: 24px;
+        padding: 30px;
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.3s ease, border-color 0.3s ease;
+      }
+
+      .bento-card:hover {
+        border-color: var(--color-primary-light);
+      }
+
+      /* GITHUB BUTTON */
+      .button-card {
+        grid-column: span 12;
+        padding: 0;
+        background: none;
+        border: none;
+        margin-top: 10px;
+      }
+
+      .action-link {
+        width: 100%;
+        display: block;
+        background: var(--glass-bg);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        border: 1px solid var(--glass-border);
+        border-radius: 24px;
+        padding: 25px;
+        color: white;
+        text-decoration: none;
+        font-size: 1rem;
+        font-weight: 600;
+        transition: 0.3s ease;
+        text-align: center;
+        box-sizing: border-box;
+      }
+
+      .action-link:hover {
+        background: rgba(255, 255, 255, 0.12);
+        transform: translateY(-3px);
+        border-color: var(--color-primary-light);
+        box-shadow: 0 10px 25px var(--glow-strength);
+      }
+
+      .action-link i {
+        font-size: 1.5rem;
+        margin-bottom: 8px;
+        display: inline-block;
+      }
+
+      /* PANELS */
+      .title-panel {
+        grid-column: span 12;
+        text-align: center;
+        padding: 40px 20px;
+      }
+      .main-content {
+        grid-column: span 7;
+      }
+      .side-content {
+        grid-column: span 5;
+      }
+      .bottom-left {
+        grid-column: span 4;
+      }
+      .bottom-right {
+        grid-column: span 8;
+      }
+
+      h3 {
+        color: var(--color-primary-light);
+        margin-top: 0;
+        font-size: 1.1rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      p {
+        opacity: 0.85;
+        font-size: 0.9rem;
+        line-height: 1.6;
+        margin-bottom: 0;
+      }
+
+      .kick-text {
+        font-style: italic;
+        margin-top: 20px;
+        opacity: 0.7;
+        font-size: 0.85rem;
+      }
+
+      .footer-quote {
+        text-align: center;
+        grid-column: span 12;
+        padding: 20px;
+        font-style: italic;
+        opacity: 0.6;
+        font-size: 0.9rem;
+      }
+
+      @media (max-width: 850px) {
+        .bento-grid {
+          grid-template-columns: 1fr;
+        }
+        .title-panel,
+        .main-content,
+        .side-content,
+        .bottom-left,
+        .bottom-right,
+        .button-card {
+          grid-column: span 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <nav class="nav-bar">
+        <span style="font-weight: 800; font-size: 0.8rem; opacity: 0.7"
+          >GDM1_ALEXANDRE VANHEEL</span
+        >
+        <a href="index.html" class="back-btn"
+          ><i class="fas fa-arrow-left"></i> Terug</a
+        >
+      </nav>
+
+      <div class="bento-grid">
+        <div class="bento-card title-panel">
+          <h1>Week 9: Interactieve Prototypes</h1>
+          <p>De sprong van statische schermen naar een werkende ervaring.</p>
+        </div>
+
+        <div class="bento-card main-content">
+          <h3><i class="fas fa-random"></i> Interactie & Flow</h3>
+          <p>
+            Vandaag maakten we de sprong naar klikbare prototypes. Waar de
+            schermen in Figma eerst losse onderdelen waren, voelt de app nu als
+            een geheel.
+          </p>
+          <p style="margin-top: 15px; font-size: 0.85rem">
+            <strong>Smart Animate:</strong> Voor vloeiende overgangen.<br />
+            <strong>Navigatie:</strong> Logica van knoppen volledig getest.
+          </p>
+        </div>
+
+        <div class="bento-card side-content">
+          <h3 style="color: #ffb6c1">
+            <i class="fas fa-magic"></i> Een enorme kick
+          </h3>
+          <p>
+            Fascinerend om te zien hoe een simpele potloodlijn veranderde in een
+            strak, werkend element.
+          </p>
+          <p class="kick-text">"Is dit eindelijk een echte app?"</p>
+        </div>
+
+        <div class="bento-card bottom-left">
+          <h3><i class="fas fa-lightbulb"></i> Waarom dit telt</h3>
+          <p>
+            Ik ontdekte kleine details in de gebruiksvriendelijkheid die ik pas
+            zag tijdens het 'tappen'.
+          </p>
+        </div>
+
+        <div class="bento-card bottom-right">
+          <h3><i class="fas fa-tasks"></i> Reflectie</h3>
+          <p>
+            Het bouwen van dit prototype markeert de brug tussen puur visueel
+            ontwerp en de functionele realiteit. De enige weg is vooruit.
+          </p>
+        </div>
+
+        <div class="button-card">
+          <a
+            href="https://github.com/AlexandreVanheel"
+            target="_blank"
+            class="action-link"
+          >
+            <i class="fab fa-github"></i><br />GitHub Repository
+          </a>
+        </div>
+
+        <div class="footer-quote">
+          "Het is gelukt. De rust is terug in mijn hoofd."
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
